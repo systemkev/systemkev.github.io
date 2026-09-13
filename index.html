@@ -89,6 +89,24 @@
             margin-bottom: 0;
         }
 
+        /* Responsive project screenshots */
+        .project-images {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .project-images img {
+            display: block;
+            width: 100%;
+            height: auto;
+            box-sizing: border-box;
+            border: 1px solid #FFC800;
+            border-radius: 5px;
+            background-color: #000;
+        }
+
         /* Helper class for diagram placeholders */
         .diagram-placeholder {
             border: 2px dashed #b38b00; /* Darker gold to stand out on the light background */
@@ -197,6 +215,12 @@
             <li>Built a hardware Ethernet/IPv4/UDP engine with AXI4-Stream interfaces, implementing packet parsing/generation, dynamic IPv4 checksums, ARP responses, per-packet MAC/IP/port metadata, and verification with Scapy/Wireshark.</li>
             <li>Developed bidirectional AXI4 S2MM/MM2S DMA to 256-MB DDR3 via MIG/SmartConnect, handling bursts, AXI responses, TKEEP→WSTRB, partial words, 4-KB boundaries, and ping-pong buffers for byte-exact PC→FPGA→DDR3→FPGA→PC transfers.</li>
         </ul>
+
+        <div class="svg-display" style="margin: 20px 0; text-align: center;">
+            <object data="ethernet_utilization.svg" type="image/svg+xml" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+                <img src="ethernet_utilization.jpg" alt="Project Diagram Fallback" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+            </object>
+        </div>
         
     </div>
 
@@ -209,7 +233,9 @@
         </ul>
 
         <div class="svg-display" style="margin: 20px 0; text-align: center;">
-            <img src="block_diagram.svg" alt="Project Diagram" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+            <object data="block_diagram.svg" type="image/svg+xml" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+                <img src="block_diagram.jpg" alt="Project Diagram Fallback" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+            </object>
         </div>
 
         <div class="pdf-embed" style="margin: 20px 0;">
