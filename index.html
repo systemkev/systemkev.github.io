@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,10 @@
     <title>Random Access Kevin</title>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        .yellow-text {
+            color: #FFC800;
+        }
+
         body {
             background-color: #301014;
             font-family: 'EB Garamond', serif;
@@ -22,6 +27,15 @@
         h2 {
             color: white;
             text-align: center;  
+        }
+
+        h2 a {
+            color: #FFC800;
+            text-decoration: none;
+        }
+
+        h2 a:hover {
+            text-decoration: underline;
         }
 
         h3 {
@@ -107,6 +121,33 @@
             background-color: #000;
         }
 
+        .github-button {
+            display: inline-block;
+            margin: 4px 0 0;
+            padding: 9px 16px;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
+            background-color: #1a1a1a;
+            color: #fdf5e6;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .github-button:hover {
+            background-color: #FFC800;
+            color: #1a1a1a;
+            transform: translateY(-1px);
+        }
+
+        .github-button:focus-visible {
+            outline: 3px solid #FFC800;
+            outline-offset: 3px;
+        }
+
         /* Helper class for diagram placeholders */
         .diagram-placeholder {
             border: 2px dashed #b38b00; /* Darker gold to stand out on the light background */
@@ -142,6 +183,10 @@
                 font-size: 16px; 
             }
 
+            .github-button {
+                font-size: 16px;
+            }
+
             .content-block {
                 /* Slightly reduce padding inside the white boxes */
                 padding: 15px;
@@ -159,8 +204,8 @@
     <h2>Electrical Engineering at the Massachusetts Institute of Technology</h2>
     <h2> 
         Email: ktoledo@mit.edu &nbsp;|&nbsp; 
-        Phone: 305-300-8124 &nbsp;|&nbsp; 
-        GitHub: systemkev
+        Phone: 305-300-8124 &nbsp;|&nbsp;
+        GitHub: <a href="https://github.com/systemkev" target="_blank" rel="noopener noreferrer">systemkev</a>
     </h2>
 
     <p> 
@@ -185,7 +230,7 @@
                 I have significant experience using Vivado for synthesis/simulation, ModelSim/QuestaSim, Git, 
                 Altium/KiCad for PCB design, Cadence for layout, oscilloscopes, and logic analyzers.
              </li>
-             <li> I have experience with bus protocols like AXI-Full, AXI-Stream, AXI-LIte, I2C, SPI, and UART as well as concepts 
+             <li> I have experience with bus protocols like AXI-Full, AXI-Stream, AXI-Lite, I2C, SPI, and UART as well as concepts 
                 like clock domain crossing, FPGA static timing analysis, pipelining,
                 and digital signal processing.
              </li>
@@ -207,22 +252,6 @@
     </div>
 
     <h3>Projects</h3>
-    
-    <div class="content-block">
-        <h5>FPGA Ethernet/UDP Offload Engine with Custom AXI4 DMA (SystemVerilog)</h5>
-        <ul>
-            <li>Designed a custom 100-Mb/s Ethernet MAC in SystemVerilog for an MII PHY, with RX/TX framing, preamble/SFD handling, CRC32/FCS, padding/IFG, dual-bank BRAM buffering, and CDC PHY↔system clock handshakes.</li>
-            <li>Built a hardware Ethernet/IPv4/UDP engine with AXI4-Stream interfaces, implementing packet parsing/generation, dynamic IPv4 checksums, ARP responses, per-packet MAC/IP/port metadata, and verification with Scapy/Wireshark.</li>
-            <li>Developed bidirectional AXI4 S2MM/MM2S DMA to 256-MB DDR3 via MIG/SmartConnect, handling bursts, AXI responses, TKEEP→WSTRB, partial words, 4-KB boundaries, and ping-pong buffers for byte-exact PC→FPGA→DDR3→FPGA→PC transfers.</li>
-        </ul>
-
-        <div class="svg-display" style="margin: 20px 0; text-align: center;">
-            <object data="ethernet_utilization.svg" type="image/svg+xml" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
-                <img src="ethernet_utilization.jpg" alt="Project Diagram Fallback" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
-            </object>
-        </div>
-        
-    </div>
 
     <div class="content-block">
         <h5>VHDL-Based Field Oriented Control Engine for a PMSM (Design in VHDL, Verification in SystemVerilog)</h5>
@@ -231,6 +260,7 @@
             <li>Engineered fixed-point DSP datapaths with pipelined arithmetic, Q-format scaling, and PI anti-windup; synchronized sampling to PWM periods and implemented XADC offset calibration plus sensor-timeout fault protection.</li>
             <li>Achieved post-route timing closure at 100 MHz on the Artix-7 XC7A100T, with 0.491ns worst setup slack and 0.010ns worst hold slack; implementation used 3.36K LUTs, 2.65K registers, and 42 DSP slices, with ~0.123 W on-chip power.</li>
         </ul>
+        <a class="github-button" href="https://github.com/systemkev/foc-control-fpga" target="_blank" rel="noopener noreferrer">Click here for the GitHub repo!</a>
 
         <div class="svg-display" style="margin: 20px 0; text-align: center;">
             <object data="block_diagram.svg" type="image/svg+xml" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
@@ -250,12 +280,30 @@
     </div>
 
     <div class="content-block">
+        <h5>FPGA Ethernet/UDP Offload Engine with Custom AXI4 DMA (SystemVerilog)</h5>
+        <ul>
+            <li>Designed a custom 100-Mb/s Ethernet MAC in SystemVerilog for an MII PHY, with RX/TX framing, preamble/SFD handling, CRC32/FCS, padding/IFG, dual-bank BRAM buffering, and CDC PHY↔system clock handshakes.</li>
+            <li>Built a hardware Ethernet/IPv4/UDP engine with AXI4-Stream interfaces, implementing packet parsing/generation, dynamic IPv4 checksums, ARP responses, per-packet MAC/IP/port metadata, and verification with Scapy/Wireshark.</li>
+            <li>Developed bidirectional AXI4 S2MM/MM2S DMA to 256-MB DDR3 via MIG/SmartConnect, handling bursts, AXI responses, TKEEP→WSTRB, partial words, 4-KB boundaries, and ping-pong buffers for byte-exact PC→FPGA→DDR3→FPGA→PC transfers.</li>
+        </ul>
+        <a class="github-button" href="https://github.com/systemkev/fpga-udp-offload-dma" target="_blank" rel="noopener noreferrer">Click here for the GitHub repo!</a>
+
+        <div class="svg-display" style="margin: 20px 0; text-align: center;">
+            <object data="ethernet_utilization.svg" type="image/svg+xml" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+                <img src="ethernet_utilization.jpg" alt="Project Diagram Fallback" style="max-width: 100%; height: auto; border: 1px solid #FFC800; border-radius: 5px; padding: 10px; background-color: white;">
+            </object>
+        </div>
+        
+    </div>
+
+    <div class="content-block">
         <h5>Speculative 5-Stage RISC-V CPU with Branch Prediction, Caching, and AXI Interface (SystemVerilog)</h5>
         <ul>
             <li>Designed a 5-stage pipelined RISC-V processor in SystemVerilog, integrating fetch, decode, execute, memory, and writeback stages with hazard detection, pipeline stalls/flushes, branch recovery, and memory backpressure handling.</li>
             <li>Integrated a 64-entry dynamic branch predictor and 1 KiB L1 data cache, using a BTB with 2-bit saturating branch-history counters and a direct-mapped, write-back/write-allocate cache with dirty-line eviction and refill logic.</li>
             <li>Synthesized and implemented the processor SoC plus UART infrastructure on a Xilinx A7-100T FPGA at 100 MHz, achieving 0.086 ns setup slack and 0.056 ns hold slack; implementation reported 0.149 W total on-chip power.</li>
         </ul>
+        <a class="github-button" href="https://github.com/systemkev/riscv-cpu" target="_blank" rel="noopener noreferrer">Click here for the GitHub repo!</a>
 
         <div class="pdf-embed" style="margin: 20px 0;">
             <object data="risc_report.pdf" type="application/pdf" width="100%" height="800">
